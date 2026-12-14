@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html jang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DailyFlow</title>
+    <link rel="stylesheet"href="style.css">
+</head>
+<body>
+    <header class="app-header"id="home">
+        <h1 class="logo">DailyFlow</h1>
+
+        <nav class="navigation">
+            <button type="button"data-target="taskSection">タスク管理</button>
+            <button type="button"data-target="calendarSection">カレンダー</button>
+            <button type="button"data-target="focusSection">集中モード</button>
+            <button type="button"data-target="themeSection">テーマ</button>
+        </nav>
+    </header>
+    <section class="clock-box">
+        <div id="snowContainer"aria-hidden="true"></div>
+        <p id="currentDate"></p>
+        <h2 id="currentTime">00:00:00</h2>
+        <p>今日も一歩ずつ進もう。</p>
+    </section>
+    
+    <p>今日の予定を、ひと目で管理。</p>
+    <div class="task-box"id="taskSection">
+        <div class="dashboard">
+            <div class="task-panel">
+        <h2>今日のテーマ</h2>
+        <input
+         type="text"
+         id="taskInput"
+         placeholder="例：大学の課題を進める"
+         >
+<select id="categoryInput">
+        <option value="勉強">📚勉強</option>
+        <option value="仕事">💼仕事</option>
+        <option value="プライベート">🏠プライベート</option>
+</select>
+<select id="priorityInput">
+    <option value="高">🔴高</option>
+    <option value="中">🟡中</option>
+    <option value="低">🔵低</option>
+</select>
+<label for="deadlineInput">締切日：</label>
+<input type="date" id="deadlineInput">
+         <button id="addButton">追加</button>
+         <h2>登録したテーマ</h2>
+         <ul id="taskList"></ul>
+         </div>
+         <div class="progress-box">
+    <h2>今日の達成率</h2>
+        <div class="progress-circle" id="progressCircle">
+            <span id="progressText">0%</span>
+        </div>
+        <p id="progressCount">0/0タスク完了</p>
+         </div>
+    </div>
+    </div>
+    <!--カレンダー-->
+    <section id="calendarSection"class="calendar-section">
+        <h2>カレンダー</h2>
+        <div class="calendar-header">
+            <button id="prevMonth">〈</button>
+            <h3 id="calendar-Title"></h3>
+            <button id="nextMonth">〉</button>
+        </div>
+        <div class="calendar-weekdays">
+            <div>日</div>
+            <div>月</div>
+            <div>火</div>
+            <div>水</div>
+            <div>木</div>
+            <div>金</div>
+            <div>土</div>
+        </div>
+        <div id="calendarGrid"></div>
+    </section>
+    <!--集中モード-->
+    <section id="focusSection"class="focus-section">
+        <h2>集中モード</h2>
+        <p>今は目の前のことに集中しよう。</p>
+
+        <div class="focus-modes">
+            <button id="focus25"class="active">集中 25分</button>
+            <button id="break5">休憩 5分</button>
+            <button id="break15">長休憩 15分</button>
+        </div>
+
+        <div class="timer-circle"id="timerCircle">
+            <span id="timerDisplay">25:00</span>
+            <p id="timerLabel">集中時間</p>
+        </div>
+
+        <div class="timer-controls">
+            <button id="startTimer">開始</button>
+            <button id="pauseTimer">一時停止</button>
+            <button id="resetTimer">リセット</button>
+        </div>
+        <!--集中サウンド-->
+        <div class="focus-sound">
+            <h3>♬ 集中サウンド</h3>
+
+            <div class="sound-options">
+                <button data-sound="rain">🌧雨音</button>
+                <button data-sound="fire">🔥焚火</button>
+                <button data-sound="cafe">☕カフェ</button>
+                <button data-sound="ocean">🌊波の音</button>
+            </div>
+
+            <div class="sound-volume">
+                <label for="soundVolume">音量</label>
+                <input type="range" id="soundVolume"
+                   min="0" max="100" value="50">
+                   <span id="volumeText">50%</span>
+            </div>
+
+            <div class="sound-controls">
+                <button id="playSound">▶ 再生</button>
+                <button id="stopSound">■ 停止</button>
+            </div>
+        </div>
+    </section>
+    <!--テーマ設定-->
+    <section id="themeSection"class="theme-section">
+        <h2>テーマ設定</h2>
+        <p>自分の好きな雰囲気で毎日を過ごそう。</p>
+
+        <div class="theme-options">
+            <button data-theme="auto">↺ 自動</button>
+            <button data-theme="spring">🌸 春</button>
+            <button data-theme="summer">🌻 夏</button>
+            <button data-theme="autumn">🍂 秋</button>
+            <button data-theme="winter">⛄ 冬</button>
+            <button data-theme="christmas">🎄 クリスマス</button>
+            <button data-theme="dark">🌙 ダーク</button>
+        </div>
+    </section>
+    <!--タスク編集画面-->
+    <div id="editModal"class="modal">
+        <h2>タスクを編集</h2>
+        <label>タスク名</label>
+        <input type="text"id="editTaskInput">
+        <label>カテゴリー</label>
+        <select id="editCategoryInput">
+            <option value="勉強">📚 勉強</option>
+            <option value="仕事">💼 仕事</option>
+            <option value="プライベート">🏠 プライベート</option>
+        </select>
+        <label>優先度</label>
+        <select id="editPriorityInput">
+           <option value="高">🔴高</option>
+           <option value="中">🟡中</option>
+           <option value="低">🔵低</option>
+        </select>
+        <label>締切日</label>
+        <input type="date" id="editDeadlineInput">
+        <div class="modal-button">
+            <button id="saveEditButton">保存</button>
+            <button id="cancelEditButton">キャンセル</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
